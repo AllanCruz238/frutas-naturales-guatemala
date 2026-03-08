@@ -1,0 +1,1143 @@
+/* ================================================================
+   FRUTAS NATURALES DE GUATEMALA — styles.css
+   Paleta: Verde natural, crema, blanco, acentos dorados
+   Estilo: App móvil moderna, limpia, orgánica
+================================================================ */
+
+/* ----------------------------------------------------------------
+   VARIABLES CSS — permite cambiar el tema desde un solo lugar
+---------------------------------------------------------------- */
+:root {
+  --green-dark:    #1a5c2a;   /* Verde oscuro: encabezados, títulos */
+  --green-main:    #2e8b4a;   /* Verde principal: botones, acentos */
+  --green-mid:     #4caf72;   /* Verde medio: hover, gradientes */
+  --green-light:   #a8d5b5;   /* Verde suave: fondos de chips */
+  --green-pale:    #e8f5ec;   /* Verde pálido: fondos de tarjetas */
+  --gold:          #f0b429;   /* Dorado: precios, destacados */
+  --gold-light:    #fef3c7;   /* Dorado pálido: fondo precio */
+  --cream:         #fafaf7;   /* Crema: fondo general de la app */
+  --white:         #ffffff;
+  --text-dark:     #1a2e1e;   /* Texto principal */
+  --text-mid:      #4a6550;   /* Texto secundario */
+  --text-light:    #8aab90;   /* Texto deshabilitado / hints */
+  --red:           #e53935;   /* Error, eliminar */
+  --red-light:     #ffebee;
+  --shadow-sm:     0 2px 8px rgba(30,80,40,0.08);
+  --shadow-md:     0 4px 20px rgba(30,80,40,0.12);
+  --shadow-lg:     0 8px 32px rgba(30,80,40,0.18);
+  --radius-sm:     10px;
+  --radius-md:     16px;
+  --radius-lg:     24px;
+  --radius-full:   999px;
+  --font-display:  'Playfair Display', serif;
+  --font-body:     'Nunito', sans-serif;
+  --transition:    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----------------------------------------------------------------
+   RESET Y BASE
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #d4e8d0; /* Fondo exterior del "teléfono" */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+
+/* ----------------------------------------------------------------
+   PHONE SHELL — simula la pantalla de un celular
+---------------------------------------------------------------- */
+.phone-shell {
+  width: 390px;
+  height: 844px;
+  background: var(--cream);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 10px #111,          /* Marco negro del teléfono */
+    0 0 0 12px #333,
+    var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* En pantallas pequeñas, la shell ocupa toda la pantalla */
+@media (max-width: 420px) {
+  .phone-shell {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html, body {
+    background: var(--cream);
+    align-items: flex-start;
+  }
+}
+
+/* ----------------------------------------------------------------
+   PANTALLAS — sistema de navegación con display:flex/none
+---------------------------------------------------------------- */
+.screen {
+  display: none;             /* Ocultas por defecto */
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 80px;      /* Espacio para la nav inferior */
+  scrollbar-width: none;     /* Oculta el scrollbar en Firefox */
+}
+
+.screen::-webkit-scrollbar { display: none; } /* Oculta scrollbar en Chrome */
+
+/* La pantalla con clase "active" se muestra */
+.screen.active {
+  display: flex;
+}
+
+/* Pantallas sin padding inferior (login, confirmación) */
+#screen-login,
+#screen-confirm {
+  padding-bottom: 0;
+}
+
+/* ================================================================
+   PANTALLA 1: LOGIN
+================================================================ */
+#screen-login {
+  background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-main) 60%, var(--green-mid) 100%);
+  position: relative;
+}
+
+/* Fondo decorativo con círculos orgánicos */
+.login-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.login-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.c1 { width: 300px; height: 300px; top: -80px; right: -80px; }
+.c2 { width: 200px; height: 200px; bottom: 120px; left: -60px; }
+.c3 { width: 120px; height: 120px; top: 200px; left: 30px; background: rgba(255,255,255,0.04); }
+
+/* Contenido del login centrado */
+.login-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 32px 24px;
+  gap: 32px;
+}
+
+/* Logo central */
+.login-logo {
+  text-align: center;
+  color: var(--white);
+}
+
+.logo-icon {
+  font-size: 56px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.logo-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Tarjeta de formulario */
+.login-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.5s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+/* ----------------------------------------------------------------
+   CAMPOS DE ENTRADA (reutilizados en toda la app)
+---------------------------------------------------------------- */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: var(--green-pale);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  margin-bottom: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-group:focus-within {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(46,139,74,0.1);
+  background: var(--white);
+}
+
+.input-icon {
+  color: var(--green-main);
+  font-size: 20px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.input-field {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-dark);
+  padding: 14px 0;
+  outline: none;
+}
+
+.input-field::placeholder { color: var(--text-light); }
+
+.select-field {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Mensaje de error */
+.error-msg {
+  color: var(--red);
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--red-light);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+/* Caja de hint/demo */
+.hint-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-pale);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+.hint-box .material-symbols-rounded {
+  font-size: 18px;
+  color: var(--green-main);
+}
+
+/* ================================================================
+   BOTONES (reutilizados en toda la app)
+================================================================ */
+
+/* Botón principal verde */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 15px rgba(46,139,74,0.35);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(46,139,74,0.25);
+}
+
+/* Botón secundario con borde */
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: var(--green-main);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid var(--green-main);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.btn-outline:hover { background: var(--green-pale); }
+
+/* Botón de enlace pequeño */
+.link-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--green-pale);
+  color: var(--green-main);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.link-btn .material-symbols-rounded { font-size: 16px; }
+
+/* Utility para ocultar elementos */
+.hidden { display: none !important; }
+
+/* ================================================================
+   TOPBAR — barra superior de navegación
+================================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(30,80,40,0.06);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-small {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.topbar-greeting {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.topbar-sub {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--green-dark);
+  flex: 1;
+  text-align: center;
+}
+
+/* Botón del carrito con badge */
+.cart-btn {
+  position: relative;
+  background: var(--green-pale);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--green-main);
+}
+
+.cart-btn .material-symbols-rounded { font-size: 22px; }
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--gold);
+  color: var(--text-dark);
+  font-size: 10px;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cream);
+}
+
+/* Botón de regreso */
+.back-btn {
+  background: var(--green-pale);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--green-dark);
+}
+
+.back-btn .material-symbols-rounded { font-size: 18px; }
+
+/* Botón de limpiar (basura) */
+.clear-btn {
+  background: var(--red-light);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--red);
+}
+
+.clear-btn .material-symbols-rounded { font-size: 20px; }
+
+/* ================================================================
+   PANTALLA 2: CATÁLOGO
+================================================================ */
+
+/* Barra de búsqueda */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 2px solid var(--green-pale);
+  border-radius: var(--radius-full);
+  padding: 10px 16px;
+  margin: 14px 16px 0;
+  gap: 8px;
+  transition: border-color var(--transition);
+}
+
+.search-bar:focus-within { border-color: var(--green-mid); }
+
+.search-bar .material-symbols-rounded {
+  color: var(--text-light);
+  font-size: 20px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-dark);
+  flex: 1;
+  outline: none;
+}
+
+/* Filtros por categoría */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tab {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--green-light);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-tab.active {
+  background: var(--green-main);
+  border-color: var(--green-main);
+  color: var(--white);
+  box-shadow: 0 3px 10px rgba(46,139,74,0.3);
+}
+
+/* Fila de título de sección + botón link */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--green-dark);
+}
+
+/* Grid de frutas */
+.fruits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 16px 16px;
+}
+
+/* Tarjeta de fruta */
+.fruit-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.fruit-card:active {
+  transform: scale(0.97);
+}
+
+/* Imagen / emoji de la fruta */
+.fruit-emoji-box {
+  background: var(--green-pale);
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  position: relative;
+}
+
+.fruit-stock-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--gold);
+  color: var(--text-dark);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+/* Información debajo del emoji */
+.fruit-info {
+  padding: 10px 12px 12px;
+}
+
+.fruit-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.fruit-origin {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.fruit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fruit-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+.fruit-price span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+/* Botón + para agregar al carrito */
+.add-btn {
+  background: var(--green-main);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  box-shadow: 0 2px 8px rgba(46,139,74,0.35);
+}
+
+.add-btn:active { transform: scale(0.88); }
+
+/* Clase cuando la fruta está en el carrito (resaltada) */
+.fruit-card.in-cart {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 1px var(--green-light), var(--shadow-sm);
+}
+
+/* ================================================================
+   PANTALLA 3: CESTA PERSONALIZADA
+================================================================ */
+
+.basket-selector {
+  padding: 16px;
+  background: var(--white);
+  margin: 14px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.basket-label {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.basket-options {
+  display: flex;
+  gap: 8px;
+}
+
+.basket-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border: 2px solid var(--green-pale);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--cream);
+}
+
+.basket-option.active {
+  border-color: var(--green-main);
+  background: var(--green-pale);
+  box-shadow: 0 2px 8px rgba(46,139,74,0.15);
+}
+
+.basket-emoji { font-size: 20px; }
+.basket-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.basket-qty  { font-size: 10px; color: var(--text-light); }
+
+/* Indicador de progreso */
+.basket-progress {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-main);
+  background: var(--green-pale);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Lista de frutas para la cesta */
+.basket-fruits-list {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Ítem de fruta en la cesta */
+.basket-fruit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.basket-fruit-emoji {
+  font-size: 32px;
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.basket-fruit-details { flex: 1; }
+.basket-fruit-name   { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.basket-fruit-price  { font-size: 12px; color: var(--text-light); }
+
+/* Control de cantidad */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  background: var(--green-pale);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--green-dark);
+  font-weight: 700;
+  transition: background var(--transition);
+}
+
+.qty-btn:active { background: var(--green-light); }
+
+.qty-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Footer fijo de la cesta */
+.basket-footer {
+  padding: 16px;
+  background: var(--white);
+  border-top: 1px solid var(--green-pale);
+  margin-top: 16px;
+}
+
+/* ================================================================
+   PANTALLA 4: CARRITO
+================================================================ */
+.cart-items-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Ítem del carrito */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  animation: slideUp 0.3s ease both;
+}
+
+.cart-item-emoji {
+  font-size: 36px;
+  width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cart-item-details { flex: 1; min-width: 0; }
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-meta {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.cart-item-subtotal {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin: 0 8px;
+}
+
+.remove-btn {
+  background: var(--red-light);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.remove-btn .material-symbols-rounded { font-size: 16px; }
+
+/* Estado vacío del carrito */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 8px;
+}
+
+.empty-icon { font-size: 64px; }
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-dark);
+}
+
+.empty-sub {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+/* Sección de datos de entrega */
+.delivery-section {
+  padding: 16px;
+  background: var(--white);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: 0 -4px 20px rgba(30,80,40,0.08);
+  margin-top: 8px;
+}
+
+/* Resumen de costos */
+.cost-summary {
+  background: var(--green-pale);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-mid);
+  padding: 4px 0;
+}
+
+.total-row {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--green-light);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+/* ================================================================
+   PANTALLA 5: CONFIRMACIÓN
+================================================================ */
+#screen-confirm {
+  background: linear-gradient(160deg, var(--green-pale), var(--white));
+  overflow-y: auto;
+}
+
+.confirm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 32px;
+  gap: 16px;
+}
+
+/* Animación del check de éxito */
+.success-animation {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.success-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid var(--green-main);
+  animation: scaleIn 0.5s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.success-check {
+  font-size: 40px;
+  color: var(--green-main);
+  font-weight: 900;
+  animation: fadeIn 0.4s 0.3s ease both;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.confirm-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--green-dark);
+  text-align: center;
+}
+
+.confirm-sub {
+  font-size: 14px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* Tarjeta con detalles del pedido */
+.order-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 16px;
+  width: 100%;
+}
+
+.order-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.order-info-row .material-symbols-rounded {
+  font-size: 22px;
+  color: var(--green-main);
+  flex-shrink: 0;
+}
+
+.order-label {
+  font-size: 11px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1px;
+}
+
+.order-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.total-highlight {
+  font-size: 18px;
+  color: var(--green-dark);
+}
+
+.order-divider {
+  height: 1px;
+  background: var(--green-pale);
+}
+
+/* Lista de ítems en la confirmación */
+.confirm-items {
+  width: 100%;
+}
+
+.confirm-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.confirm-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirm-item-price {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+/* ================================================================
+   BARRA DE NAVEGACIÓN INFERIOR
+================================================================ */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--white);
+  border-top: 1px solid var(--green-pale);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 -4px 16px rgba(30,80,40,0.08);
+  z-index: 100;
+  border-radius: 0 0 44px 44px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.nav-item .material-symbols-rounded {
+  font-size: 24px;
+  transition: color var(--transition);
+}
+
+.nav-item.active {
+  color: var(--green-main);
+}
+
+.nav-item.active .material-symbols-rounded {
+  color: var(--green-main);
+}
+
+/* ================================================================
+   NOTIFICACIÓN TOAST (aparece al agregar al carrito)
+================================================================ */
+.toast {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--green-dark);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.logout-btn {
+  background: var(--red-light);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--red);
+}
+
+.logout-btn .material-symbols-rounded { font-size: 20px; }

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Configura la vista para móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frutas Naturales de Guatemala</title>
+
+    <!-- Fuentes de Google: Playfair Display (título elegante) + Nunito (cuerpo limpio) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Íconos de Google Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ============================================================
+         CONTENEDOR PRINCIPAL: simula la pantalla de un celular
+    ============================================================ -->
+    <div class="phone-shell">
+
+      <!-- ============================================================
+           PANTALLA 1: LOGIN
+           id="screen-login"
+      ============================================================ -->
+      <div id="screen-login" class="screen active">
+        <div class="login-bg">
+          <!-- Decoración de fondo con círculos orgánicos -->
+          <div class="login-circle c1"></div>
+          <div class="login-circle c2"></div>
+          <div class="login-circle c3"></div>
+        </div>
+
+        <div class="login-content">
+          <!-- Logo y nombre de la empresa -->
+          <div class="login-logo">
+            <div class="logo-icon">🌿</div>
+            <h1 class="logo-title">Frutas Naturales</h1>
+            <p class="logo-subtitle">de Guatemala</p>
+          </div>
+
+          <!-- Tarjeta de formulario de login -->
+          <div class="login-card">
+            <h2 class="card-title">Bienvenido</h2>
+            <p class="card-desc">Ingresa para hacer tu pedido</p>
+
+            <!-- Campo de usuario -->
+            <div class="input-group">
+              <span class="material-symbols-rounded input-icon">person</span>
+              <input
+                type="text"
+                id="login-user"
+                class="input-field"
+                placeholder="Usuario"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Campo de contraseña -->
+            <div class="input-group">
+              <span class="material-symbols-rounded input-icon">lock</span>
+              <input
+                type="password"
+                id="login-pass"
+                class="input-field"
+                placeholder="Contraseña"
+              />
+            </div>
+
+            <!-- Mensaje de error (oculto por defecto) -->
+            <p id="login-error" class="error-msg hidden">
+              Usuario o contraseña incorrectos
+            </p>
+
+            <!-- Botón de ingresar -->
+            <button class="btn-primary" onclick="handleLogin()">
+              Ingresar
+            </button>
+
+            <!-- Credenciales de prueba para el profesor/revisor -->
+            <div class="hint-box">
+              <span class="material-symbols-rounded">info</span>
+              <p>Demo: <strong>cliente</strong> / <strong>1234</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FIN PANTALLA LOGIN -->
+
+
+      <!-- ============================================================
+           PANTALLA 2: CATÁLOGO DE FRUTAS
+           id="screen-catalog"
+      ============================================================ -->
+      <div id="screen-catalog" class="screen">
+
+        <!-- Encabezado de la pantalla -->
+        <div class="topbar">
+          <div class="topbar-left">
+            <div class="logo-small">🌿</div>
+            <div>
+              <p class="topbar-greeting">Hola, <span id="user-name">Cliente</span> 👋</p>
+              <p class="topbar-sub">¿Qué frutas deseas hoy?</p>
+            </div>
+          </div>
+          <!-- Botón del carrito con contador de ítems -->
+           <button class="logout-btn" onclick="handleLogout()">
+          <span class="material-symbols-rounded">logout</span>
+          </button>
+          <button class="cart-btn" onclick="goToScreen('screen-cart')">
+            <span class="material-symbols-rounded">shopping_basket</span>
+            <span id="cart-count" class="cart-badge">0</span>
+          </button>
+        </div>
+
+        <!-- Buscador de frutas -->
+        <div class="search-bar">
+          <span class="material-symbols-rounded">search</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar fruta..."
+            oninput="filterFruits()"
+          />
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterByCategory('all', this)">Todas</button>
+          <button class="filter-tab" onclick="filterByCategory('tropical', this)">Tropicales</button>
+          <button class="filter-tab" onclick="filterByCategory('citrica', this)">Cítricas</button>
+          <button class="filter-tab" onclick="filterByCategory('baya', this)">Bayas</button>
+        </div>
+
+        <!-- Grid de tarjetas de frutas (se genera con JavaScript) -->
+        <div class="section-title-row">
+          <h2 class="section-title">Catálogo</h2>
+          <!-- Acceso rápido a la cesta personalizada -->
+          <button class="link-btn" onclick="goToScreen('screen-basket')">
+            <span class="material-symbols-rounded">shopping_bag</span> Mi Cesta
+          </button>
+        </div>
+
+        <div id="fruits-grid" class="fruits-grid">
+          <!-- Las tarjetas se generan dinámicamente desde app.js -->
+        </div>
+
+      </div>
+      <!-- FIN PANTALLA CATÁLOGO -->
+
+
+      <!-- ============================================================
+           PANTALLA 3: CESTA PERSONALIZADA
+           id="screen-basket"
+      ============================================================ -->
+      <div id="screen-basket" class="screen">
+
+        <div class="topbar">
+          <button class="back-btn" onclick="goToScreen('screen-catalog')">
+            <span class="material-symbols-rounded">arrow_back_ios</span>
+          </button>
+          <h2 class="topbar-title">Mi Cesta</h2>
+          <div style="width:40px"></div><!-- Spacer para centrar título -->
+        </div>
+
+        <!-- Selector de tamaño de cesta -->
+        <div class="basket-selector">
+          <p class="basket-label">Selecciona el tamaño de tu cesta:</p>
+          <div class="basket-options">
+            <div class="basket-option active" onclick="selectBasketSize('pequeña', this)">
+              <span class="basket-emoji">🧺</span>
+              <span class="basket-name">Pequeña</span>
+              <span class="basket-qty">hasta 3 frutas</span>
+            </div>
+            <div class="basket-option" onclick="selectBasketSize('mediana', this)">
+              <span class="basket-emoji">🧺🧺</span>
+              <span class="basket-name">Mediana</span>
+              <span class="basket-qty">hasta 6 frutas</span>
+            </div>
+            <div class="basket-option" onclick="selectBasketSize('grande', this)">
+              <span class="basket-emoji">🧺🧺🧺</span>
+              <span class="basket-name">Grande</span>
+              <span class="basket-qty">hasta 10 frutas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título e indicador de progreso de la cesta -->
+        <div class="section-title-row">
+          <h3 class="section-title">Agrega frutas</h3>
+          <span id="basket-counter" class="basket-progress">0 / 3</span>
+        </div>
+
+        <!-- Lista de frutas para agregar a la cesta (se genera con JS) -->
+        <div id="basket-fruits-list" class="basket-fruits-list">
+          <!-- Se genera con JavaScript -->
+        </div>
+
+        <!-- Botón para agregar la cesta completa al carrito -->
+        <div class="basket-footer">
+          <button class="btn-primary" onclick="addBasketToCart()">
+            <span class="material-symbols-rounded">add_shopping_cart</span>
+            Agregar cesta al carrito
+          </button>
+        </div>
+
+      </div>
+      <!-- FIN PANTALLA CESTA -->
+
+
+      <!-- ============================================================
+           PANTALLA 4: CARRITO / RESUMEN DEL PEDIDO
+           id="screen-cart"
+      ============================================================ -->
+      <div id="screen-cart" class="screen">
+
+        <div class="topbar">
+          <button class="back-btn" onclick="goToScreen('screen-catalog')">
+            <span class="material-symbols-rounded">arrow_back_ios</span>
+          </button>
+          <h2 class="topbar-title">Mi Pedido</h2>
+          <button class="clear-btn" onclick="clearCart()">
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+        </div>
+
+        <!-- Lista de ítems en el carrito (se genera con JS) -->
+        <div id="cart-items-list" class="cart-items-list">
+          <!-- Se genera con JavaScript -->
+        </div>
+
+        <!-- Estado vacío del carrito -->
+        <div id="cart-empty" class="empty-state hidden">
+          <span class="empty-icon">🛒</span>
+          <p class="empty-title">Tu carrito está vacío</p>
+          <p class="empty-sub">Agrega frutas desde el catálogo</p>
+          <button class="btn-outline" onclick="goToScreen('screen-catalog')">Ver catálogo</button>
+        </div>
+
+        <!-- Sección de información de entrega -->
+        <div id="delivery-section" class="delivery-section">
+          <h3 class="section-title">Datos de entrega</h3>
+
+          <div class="input-group">
+            <span class="material-symbols-rounded input-icon">location_on</span>
+            <input type="text" id="delivery-address" class="input-field" placeholder="Dirección de entrega" />
+          </div>
+
+          <div class="input-group">
+            <span class="material-symbols-rounded input-icon">schedule</span>
+            <select id="delivery-time" class="input-field select-field">
+              <option value="">Horario de entrega</option>
+              <option value="8:00-10:00">8:00 AM - 10:00 AM</option>
+              <option value="10:00-12:00">10:00 AM - 12:00 PM</option>
+              <option value="14:00-16:00">2:00 PM - 4:00 PM</option>
+              <option value="16:00-18:00">4:00 PM - 6:00 PM</option>
+            </select>
+          </div>
+
+          <!-- Resumen de costos -->
+          <div class="cost-summary">
+            <div class="cost-row">
+              <span>Subtotal</span>
+              <span id="subtotal">Q0.00</span>
+            </div>
+            <div class="cost-row">
+              <span>Envío</span>
+              <span id="shipping-cost">Q15.00</span>
+            </div>
+            <div class="cost-row total-row">
+              <span>Total</span>
+              <span id="total-price">Q0.00</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="handleCheckout()">
+            <span class="material-symbols-rounded">payments</span>
+            Confirmar Pedido
+          </button>
+        </div>
+
+      </div>
+      <!-- FIN PANTALLA CARRITO -->
+
+
+      <!-- ============================================================
+           PANTALLA 5: CONFIRMACIÓN DEL PEDIDO
+           id="screen-confirm"
+      ============================================================ -->
+      <div id="screen-confirm" class="screen">
+
+        <div class="confirm-content">
+          <!-- Animación de éxito -->
+          <div class="success-animation">
+            <div class="success-ring"></div>
+            <span class="success-check">✓</span>
+          </div>
+
+          <h2 class="confirm-title">¡Pedido Confirmado!</h2>
+          <p class="confirm-sub">Tu pedido ha sido recibido con éxito</p>
+
+          <!-- Número de pedido generado aleatoriamente -->
+          <div class="order-card">
+            <div class="order-info-row">
+              <span class="material-symbols-rounded">confirmation_number</span>
+              <div>
+                <p class="order-label">Número de pedido</p>
+                <p id="order-number" class="order-value">#FNG-0000</p>
+              </div>
+            </div>
+            <div class="order-divider"></div>
+            <div class="order-info-row">
+              <span class="material-symbols-rounded">location_on</span>
+              <div>
+                <p class="order-label">Dirección</p>
+                <p id="confirm-address" class="order-value">-</p>
+              </div>
+            </div>
+            <div class="order-divider"></div>
+            <div class="order-info-row">
+              <span class="material-symbols-rounded">schedule</span>
+              <div>
+                <p class="order-label">Horario de entrega</p>
+                <p id="confirm-time" class="order-value">-</p>
+              </div>
+            </div>
+            <div class="order-divider"></div>
+            <div class="order-info-row">
+              <span class="material-symbols-rounded">payments</span>
+              <div>
+                <p class="order-label">Total pagado</p>
+                <p id="confirm-total" class="order-value total-highlight">Q0.00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen de ítems del pedido -->
+          <div class="confirm-items">
+            <h3 class="section-title">Resumen</h3>
+            <div id="confirm-items-list"></div>
+          </div>
+
+          <!-- Botón para hacer un nuevo pedido -->
+          <button class="btn-primary" onclick="newOrder()">
+            <span class="material-symbols-rounded">add_circle</span>
+            Hacer otro pedido
+          </button>
+        </div>
+
+      </div>
+      <!-- FIN PANTALLA CONFIRMACIÓN -->
+
+
+      <!-- ============================================================
+           BARRA DE NAVEGACIÓN INFERIOR
+           (se oculta en login y confirmación)
+      ============================================================ -->
+      <nav id="bottom-nav" class="bottom-nav hidden">
+        <button class="nav-item active" onclick="goToScreen('screen-catalog')" id="nav-catalog">
+          <span class="material-symbols-rounded">storefront</span>
+          <span>Catálogo</span>
+        </button>
+        <button class="nav-item" onclick="goToScreen('screen-basket')" id="nav-basket">
+          <span class="material-symbols-rounded">shopping_bag</span>
+          <span>Mi Cesta</span>
+        </button>
+        <button class="nav-item" onclick="goToScreen('screen-cart')" id="nav-cart">
+          <span class="material-symbols-rounded">shopping_basket</span>
+          <span>Pedido</span>
+        </button>
+      </nav>
+
+    </div>
+    <!-- FIN PHONE SHELL -->
+
+    <!-- Enlace al archivo JavaScript principal -->
+    <script src="app.js"></script>
+  </body>
+</html>
